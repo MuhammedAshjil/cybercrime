@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybercrime</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, #134e5e, #71b280, #0f4c75, #3282b8, #1b262c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .congratulations {
+            font-size: 72px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ff8787, #ffa94d, #ffd43b, #fab005, #fd79a8, #e64980, #f06595);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGradient 6s ease infinite, bounce 2s ease-in-out infinite;
+            text-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.5),
+                0 0 30px rgba(255, 255, 255, 0.3);
+            letter-spacing: 3px;
+            text-transform: capitalize;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .congratulations:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes textGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        img {
+            width: 450px;
+            height: 450px;
+            object-fit: contain;
+            border-radius: 50px;
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.7),
+                0 25px 60px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe, #43e97b, #fa709a, #fee140, #30cfd0);
+            background-size: 400% 400%;
+            animation: colorShift 8s ease infinite;
+            padding: 10px;
+        }
+
+        @keyframes colorShift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 50% 100%; }
+            50% { background-position: 100% 50%; }
+            75% { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #ff6b6b;
+            pointer-events: none;
+            animation: confettifall linear forwards;
+            box-shadow: 
+                0 0 20px rgba(255, 107, 107, 0.8),
+                0 0 30px rgba(255, 169, 77, 0.6);
+            transform-origin: center;
+        }
+
+        @keyframes confettifall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) rotateZ(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translateY(25vh) translateX(30px) rotateZ(90deg) rotateY(180deg);
+            }
+            50% {
+                transform: translateY(50vh) translateX(-20px) rotateZ(180deg) rotateY(360deg);
+            }
+            75% {
+                transform: translateY(75vh) translateX(40px) rotateZ(270deg) rotateY(540deg);
+            }
+            100% {
+                opacity: 0.3;
+                transform: translateY(100vh) translateX(-30px) rotateZ(360deg) rotateY(720deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .congratulations {
+                font-size: 48px;
+                letter-spacing: 2px;
+            }
+
+            img {
+                width: 90vw;
+                height: 90vw;
+                max-width: 400px;
+                max-height: 400px;
+                padding: 8px;
+            }
+
+            body {
+                gap: 20px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .congratulations {
+                font-size: 36px;
+                letter-spacing: 1px;
+            }
+
+            img {
+                width: 85vw;
+                height: 85vw;
+                max-width: 320px;
+                max-height: 320px;
+                padding: 6px;
+                border-radius: 30px;
+            }
+
+            body {
+                gap: 15px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="congratulations">Congratulations</h1>
+    <img src="images3/cyber.png" alt="Cybercrime Image">
+
+    <script>
+        const colors = [
+            '#cc0000',  // Dark red
+            '#006600',  // Dark green
+            '#cc9900',  // Dark yellow/gold
+            '#cc6600',  // Dark orange
+            '#0066cc',  // Dark blue
+            '#990099',  // Dark purple
+            '#cc3366',  // Dark pink
+            '#996633',  // Dark brown
+            '#009999',  // Dark teal
+            '#cc0066',  // Dark magenta
+            '#669900',  // Dark lime
+            '#663399',  // Dark violet
+            '#cc3300',  // Dark red-orange
+            '#006666'   // Dark cyan
+        ];
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            // Random size variation (smaller)
+            const size = 0.6 + Math.random() * 0.6; // 0.6 to 1.2
+            sparkle.style.width = (10 * size) + 'px';
+            sparkle.style.height = (10 * size) + 'px';
+            
+            // Random horizontal position
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = '-20px';
+            
+            // Random color
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            sparkle.style.background = color;
+            sparkle.style.boxShadow = `0 0 20px ${color}80, 0 0 30px ${color}60`;
+            
+            // Faster animation duration
+            sparkle.style.animationDuration = (Math.random() * 1 + 1.5) + 's';
+            
+            // Random delay for staggered effect
+            sparkle.style.animationDelay = (Math.random() * 0.2) + 's';
+            
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3500);
+        }
+
+        // Initial burst of confetti
+        function confettiBurst() {
+            for (let i = 0; i < 250; i++) {
+                setTimeout(() => {
+                    createSparkle();
+                }, i * 10);
+            }
+        }
+
+        // Trigger initial burst
+        confettiBurst();
+
+        // Continue creating confetti
+        setInterval(createSparkle, 30);
+    </script>
+</body>
+</html>
